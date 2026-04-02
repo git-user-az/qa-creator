@@ -70,7 +70,7 @@ export async function POST(request: NextRequest) {
       const dataUri = `data:${file.type};base64,${base64}`;
 
       const response = await openai.chat.completions.create({
-        model: 'gpt-4o',
+        model: 'google/gemma-3-27b-it',
         messages: [
           {
             role: 'user',

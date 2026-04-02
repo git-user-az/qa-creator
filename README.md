@@ -4,7 +4,7 @@
 
 ![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=next.js)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38bdf8?logo=tailwindcss)
-![OpenAI](https://img.shields.io/badge/OpenAI-GPT--4o-412991?logo=openai)
+![OpenRouter](https://img.shields.io/badge/OpenRouter-Gemma--3--27b-fbbf24?logo=google)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
 ---
@@ -12,8 +12,8 @@
 ## ✨ Features
 
 - **📄 PDF & Image Upload** — Drag-and-drop support for PDFs, PNGs, JPGs, and WebP files
-- **🤖 AI-Powered Q&A Generation** — Uses OpenAI GPT-4o for intelligent question generation
-- **🔍 Image OCR** — Extracts text from images using GPT-4o Vision
+- **🤖 AI-Powered Q&A Generation** — Uses Google Gemma 3 (via OpenRouter) for intelligent question generation
+- **🔍 Image OCR** — Extracts text from images using Gemma 3 Vision
 - **📊 Difficulty Categorization** — Questions sorted into Simple, Medium, Hard, and Diagram-Based
 - **🎚️ Configurable Output** — Adjustable question count (1–50) with difficulty level selection
 - **📥 PDF Export** — Professional formatted PDF download with categorized sections
@@ -28,8 +28,8 @@
 |-------|-----------|
 | **Framework** | [Next.js 15](https://nextjs.org/) (App Router) |
 | **Styling** | [Tailwind CSS 4](https://tailwindcss.com/) + Custom CSS Design System |
-| **AI Provider** | [OpenAI GPT-4o](https://openai.com/) (Text + Vision) |
-| **PDF Parsing** | [pdf-parse](https://www.npmjs.com/package/pdf-parse) |
+| **AI Provider** | [OpenRouter (Gemma 3 27B)](https://openrouter.ai/) (Text + Vision) |
+| **PDF Parsing** | [unpdf](https://www.npmjs.com/package/unpdf) |
 | **PDF Export** | [jsPDF](https://github.com/parallax/jsPDF) + [jspdf-autotable](https://github.com/simonbengtsson/jsPDF-AutoTable) |
 | **Language** | TypeScript |
 | **Deployment** | [Netlify](https://netlify.com/) |
@@ -41,7 +41,7 @@
 ### Prerequisites
 
 - Node.js 18+ and npm
-- An [OpenAI API key](https://platform.openai.com/api-keys)
+- An [OpenRouter API key](https://openrouter.ai/keys)
 
 ### Installation
 
@@ -55,7 +55,7 @@ npm install
 
 # Set up environment variables
 cp .env.local.example .env.local
-# Edit .env.local and add your OpenAI API key
+# Edit .env.local and add your OpenRouter API key
 
 # Start development server
 npm run dev
@@ -67,7 +67,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 | Variable | Description | Required |
 |----------|-------------|----------|
-| `OPENAI_API_KEY` | OpenAI API key for GPT-4o | ✅ Yes |
+| `OPENROUTER_API_KEY` | OpenRouter API key for Gemma 3 | ✅ Yes |
 
 ---
 
@@ -97,15 +97,15 @@ src/
 │   ├── UploadZone.tsx      # Drag-and-drop file upload
 │   ├── ControlPanel.tsx    # Range slider & difficulty selector
 │   ├── ResultsGallery.tsx  # Filtered Q&A card grid
-│   ├── QuestionCard.tsx    # Individual Q&A card
-│   └── ExportBar.tsx       # PDF download & WhatsApp share
-├── lib/
-│   ├── openai.ts           # OpenAI client singleton
-│   ├── pdf-parser.ts       # PDF text extraction
-│   └── prompts.ts          # AI prompt templates
-└── types/
-    └── index.ts            # TypeScript interfaces
-```
+100: │   ├── QuestionCard.tsx    # Individual Q&A card
+101: │   └── ExportBar.tsx       # PDF download & WhatsApp share
+102: ├── lib/
+103: │   ├── openai.ts           # OpenRouter client singleton
+104: │   ├── pdf-parser.ts       # PDF text extraction
+105: │   └── prompts.ts          # AI prompt templates
+106: └── types/
+107:     └── index.ts            # TypeScript interfaces
+108: ```
 
 ---
 

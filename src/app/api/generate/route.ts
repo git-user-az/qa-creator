@@ -48,7 +48,7 @@ export async function POST(request: NextRequest) {
     const openai = getOpenAIClient();
 
     const response = await openai.chat.completions.create({
-      model: 'gpt-4o',
+      model: 'google/gemma-3-27b-it',
       messages: [
         { role: 'system', content: getSystemPrompt() },
         { role: 'user', content: getUserPrompt(text, questionCount, difficulties) },
